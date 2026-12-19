@@ -77,4 +77,4 @@ jobs:
           tag_name: ${{ inputs.release_version != '' && format('v{0}', inputs.release_version) || (github.ref_type == 'branch' && format('v{0}', steps.app_version.outputs.name) || github.ref_name) }}
           name: TEMPO ${{ inputs.release_version != '' && inputs.release_version || (github.ref_type == 'branch' && steps.app_version.outputs.name || github.ref_name) }}
           generate_release_notes: true
-          files: dist/myweek.apk
+          files: dist/tempo.apk
