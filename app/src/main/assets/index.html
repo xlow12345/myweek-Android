@@ -243,7 +243,7 @@ body[data-theme="light"] .steps-mini span,body[data-theme="light"] .tools-headin
 <button class="tool-tile" onclick="showTab('fitness')"><span>⌁</span><b>Fitness</b><small>Pași măsurați de telefon</small><em>Deschide monitorizarea</em></button>
 <button class="tool-tile" onclick="showTab('goals')"><span>◎</span><b>Obiective</b><small>Progres personal</small><em id="toolGoalCount">0 obiective</em></button>
 <button class="tool-tile" onclick="settings()"><span>⚙</span><b>Setări</b><small>Aspect și preferințe</small><em>Personalizează Tempo</em></button>
-</div></section><div class="bottom">myweek. · spațiul tău, ritmul tău</div></main>
+</div></section><div class="bottom">TEMPO · Planul tău, în ritmul tău</div></main>
 <nav class="bottom-nav">
 <button class="active" data-tab="today" onclick="showTab('today')"><span>⌂</span>Acasă</button>
 <button data-tab="week" onclick="showTab('week')"><span>▦</span>Plan</button>
@@ -277,7 +277,7 @@ body[data-theme="light"] .steps-mini span,body[data-theme="light"] .tools-headin
 <div class="setting"><span>Versiune</span><b>1.9.0</b></div>
 <div class="setting" style="display:block"><div class="update-msg" id="updateStatus">Poți verifica dacă există o versiune nouă.</div><a class="link" id="updateLink" href="#">Deschide pagina de update ↗</a><button class="add" style="margin-top:10px" onclick="checkUpdate(true)">Verifică update</button></div>
 <div class="setting"><span>Backup local</span><button class="secondary" style="border:0;border-radius:9px;padding:8px 10px" onclick="exportData()">Exportă</button></div>
-<div class="settings-foot">Tempo păstrează datele pe acest dispozitiv. Schimbarea aspectului nu modifică datele salvate.</div></div></div>
+<div class="settings-foot">Tempo păstrează datele pe acest dispozitiv. Schimbarea aspectului nu modifică datele salvate.</div></div>
 <script>
 const VERSION='1.9.0',API='https://api.github.com/repos/xlow12345/myweek-Android/releases/latest',RELEASE='https://github.com/xlow12345/myweek-Android/releases/latest';
 const daysRo=['Dum','Lun','Mar','Mie','Joi','Vin','Sâm'],months=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'],colors={purple:['#a78bfa','#c4b5fd'],blue:['#80aef5','#b4d2ff'],green:['#83d5ae','#b2efd0'],pink:['#ed9ac8','#f5c1df']};
@@ -352,8 +352,8 @@ function renderSteps(){
  document.getElementById('stepsAverage').textContent=avg.toLocaleString('ro-RO');
  let max=Math.max(goal,...ds.map(x=>x.v),1);
  document.getElementById('stepsBars').innerHTML=ds.map(x=>'<div class="steps-bar-col"><div class="steps-bar '+(x.today?'today':'')+'" style="height:'+Math.max(3,x.v/max*100)+'%"></div><small>'+x.label+'</small></div>').join('');
- document.getElementById('stepsStatus').innerHTML=!available?'Telefonul nu raportează un senzor hardware de pași compatibil. Monitorizarea automată nu este disponibilă pe acest dispozitiv.':!permitted?'Pentru numărarea pașilor, myweek. are nevoie de permisiunea Activitate fizică. <button class="steps-goal" onclick="MyWeekUpdater.requestStepPermission()">Permite accesul</button>':count===0?'Monitorizarea este activă. Pașii vor apărea aici pe măsură ce te deplasezi.':'Monitorizarea folosește senzorul hardware al telefonului. Distanța și caloriile sunt estimări, nu măsurători medicale.';
+ document.getElementById('stepsStatus').innerHTML=!available?'Telefonul nu raportează un senzor hardware de pași compatibil. Monitorizarea automată nu este disponibilă pe acest dispozitiv.':!permitted?'Pentru numărarea pașilor, Tempo are nevoie de permisiunea Activitate fizică. <button class="steps-goal" onclick="MyWeekUpdater.requestStepPermission()">Permite accesul</button>':count===0?'Monitorizarea este activă. Pașii vor apărea aici pe măsură ce te deplasezi.':'Monitorizarea folosește senzorul hardware al telefonului. Distanța și caloriile sunt estimări, nu măsurători medicale.';
 }
 
-let accent=localStorage.getItem('mw-accent')||'purple';document.getElementById('accentSelect').value=accent;setAccent(accent);render();if(window.MyWeekUpdater)Object.keys(data).forEach(syncDay);showTab('today');renderSteps();renderTasks();renderGoals();applyTheme(localStorage.getItem('tempo-theme')||'dark');renderFocus();setInterval(()=>{if(activeTab==='steps'&&!document.hidden)renderSteps()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderSteps()});setTimeout(()=>checkUpdate(false),1800);
+let accent=localStorage.getItem('mw-accent')||'purple';document.getElementById('accentSelect').value=accent;setAccent(accent);render();if(window.MyWeekUpdater)Object.keys(data).forEach(syncDay);showTab('today');renderSteps();renderTasks();renderGoals();applyTheme(localStorage.getItem('tempo-theme')||'dark');renderFocus();setInterval(()=>{if(activeTab==='fitness'&&!document.hidden)renderSteps()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderSteps()});setTimeout(()=>checkUpdate(false),1800);
 </script></body></html>
