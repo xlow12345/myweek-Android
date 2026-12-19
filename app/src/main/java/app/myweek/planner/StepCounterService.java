@@ -92,7 +92,7 @@ public class StepCounterService extends Service implements SensorEventListener {
       android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE);
     Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, CHANNEL) : new Notification.Builder(this);
     return b.setSmallIcon(android.R.drawable.ic_menu_directions)
-      .setContentTitle("myweek. · Monitorizare pași")
+      .setContentTitle("Tempo · Monitorizare pași")
       .setContentText(String.format(Locale.getDefault(), "%,d pași astăzi", steps))
       .setContentIntent(pi).setOngoing(true).build();
   }
