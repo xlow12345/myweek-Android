@@ -16,7 +16,7 @@ public final class ReminderScheduler {
   static void channel(Context c) {
     if (Build.VERSION.SDK_INT >= 26) {
       NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);
-      nm.createNotificationChannel(new NotificationChannel(CHANNEL,"Mementouri myweek.",NotificationManager.IMPORTANCE_HIGH));
+      nm.createNotificationChannel(new NotificationChannel(CHANNEL,"Remindere Tempo",NotificationManager.IMPORTANCE_HIGH));
     }
   }
   static int code(String id) { return id.hashCode() & 0x7fffffff; }
@@ -58,7 +58,7 @@ public final class ReminderScheduler {
     PendingIntent snoozePi=PendingIntent.getBroadcast(c,n+2,snooze,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
     Notification.Builder b=Build.VERSION.SDK_INT>=26?new Notification.Builder(c,CHANNEL):new Notification.Builder(c);
     Notification notification=b.setSmallIcon(android.R.drawable.ic_popup_reminder).setContentTitle("E timpul pentru "+title+"!")
-      .setContentText("Ai programat această activitate în myweek.").setContentIntent(content)
+      .setContentText("Ai programat această activitate în Tempo.").setContentIntent(content)
       .setAutoCancel(false).setOngoing(true).addAction(android.R.drawable.checkbox_on_background,"Am văzut",seenPi)
       .addAction(android.R.drawable.ic_lock_idle_alarm,"Amână 5 min",snoozePi).build();
     ((NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE)).notify(n,notification);
