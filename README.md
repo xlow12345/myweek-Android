@@ -1,9 +1,9 @@
-# myweek. for Android
+# TEMPO for Android
 
-A simple weekly planner packaged as an Android WebView app.
+TEMPO is a personal life organizer packaged as an Android WebView app. It combines planning, tasks, habits, focus sessions, activity tracking and reminders.
 
 ## Build
-GitHub Actions builds a debug APK on every push to main/master. Open **Actions → Build MyWeek APK**, then download the **myweek-apk** artifact after the run succeeds.
+GitHub Actions builds a debug APK on every push to main/master. Open **Actions → Build TEMPO APK**, then download the **tempo-apk** artifact after the run succeeds.
 
 The app stores schedule data and habits locally on the device.
 
@@ -104,3 +104,13 @@ Smart Reminders schedule native Android notifications for future activities, wit
 - Adds a spring-like active-tab animation, animated icon pop, accent glow and active indicator to bottom navigation.
 - Adds a short fade, lift and blur transition when switching app sections.
 - Respects the Android reduced-motion accessibility preference.
+
+
+## Release 1.9.0
+
+- Rebrands the Android app as TEMPO while keeping the existing application ID and local storage keys, so existing installations can update without losing planner and habit data.
+- Introduces a redesigned near-black interface with configurable accent color, light appearance, floating navigation and a central quick-add menu.
+- Adds task management with categories, priorities, deadlines, filters, sorting and optional native reminders.
+- Adds personal goals with editable progress, editable habits with frequency settings and streaks, and configurable focus/break sessions with local history.
+- Adds multi-day activity creation for the selected week and expanded weekly/monthly reports.
+- Keeps native step counts sourced from Android sensors. No sample step totals are inserted.
