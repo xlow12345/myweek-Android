@@ -16,11 +16,11 @@ public class MainActivity extends Activity {
   private android.webkit.WebView stepWebView;
   @Override public void onCreate(android.os.Bundle state) {
     super.onCreate(state);
-    getWindow().setStatusBarColor(android.graphics.Color.rgb(16,14,24));
-    getWindow().setNavigationBarColor(android.graphics.Color.rgb(16,14,24));
+    getWindow().setStatusBarColor(android.graphics.Color.rgb(6,5,10));
+    getWindow().setNavigationBarColor(android.graphics.Color.rgb(6,5,10));
     android.webkit.WebView web = new android.webkit.WebView(this);
     stepWebView = web;
-    web.setBackgroundColor(android.graphics.Color.rgb(16,14,24));
+    web.setBackgroundColor(android.graphics.Color.rgb(6,5,10));
     android.webkit.WebSettings settings = web.getSettings();
     settings.setJavaScriptEnabled(true);
     settings.setDomStorageEnabled(true);
@@ -95,6 +95,19 @@ public class MainActivity extends Activity {
     private final Activity activity;
     UpdateBridge(Activity activity) { this.activity = activity; }
 
+    @JavascriptInterface public void setSystemTheme(String theme) {
+      final boolean light = "light".equals(theme);
+      activity.runOnUiThread(() -> {
+        int color = android.graphics.Color.parseColor(light ? "#F5F2FA" : "#06050A");
+        activity.getWindow().setStatusBarColor(color);
+        activity.getWindow().setNavigationBarColor(color);
+        int flags = activity.getWindow().getDecorView().getSystemUiVisibility();
+        if (light) flags |= android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        else flags &= ~(android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        activity.getWindow().getDecorView().setSystemUiVisibility(flags);
+        if (stepWebView != null) stepWebView.setBackgroundColor(color);
+      });
+    }
     @JavascriptInterface public void scheduleReminder(String id,String title,long when) { ReminderScheduler.schedule(activity,id,title,when); }
     @JavascriptInterface public void cancelReminder(String id) { ReminderScheduler.cancel(activity,id); }
     @JavascriptInterface public int getTodaySteps() { return StepCounterService.todaySteps(activity); }
@@ -128,13 +141,13 @@ public class MainActivity extends Activity {
         request.setMimeType("application/vnd.android.package-archive");
         request.addRequestHeader("User-Agent", "Mozilla/5.0 (Linux; Android) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36");
         request.addRequestHeader("Accept", "application/vnd.android.package-archive,application/octet-stream,*/*");
-        request.setTitle("myweek. " + version);
+        request.setTitle("TEMPO " + version);
         request.setDescription("Se descarcă actualizarea. Apasă notificarea când se termină.");
         request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
         request.setAllowedOverMetered(true);
         request.setAllowedOverRoaming(true);
         request.setDestinationInExternalPublicDir(
-            Environment.DIRECTORY_DOWNLOADS, "myweek-" + version + ".apk");
+            Environment.DIRECTORY_DOWNLOADS, "tempo-" + version + ".apk");
 
         DownloadManager manager = (DownloadManager) activity.getSystemService(Context.DOWNLOAD_SERVICE);
         manager.enqueue(request);
@@ -175,7 +188,7 @@ public class MainActivity extends Activity {
               String detail = downloadError(reason);
               android.widget.Toast.makeText(MainActivity.this, "Descărcarea a eșuat: " + detail, android.widget.Toast.LENGTH_LONG).show();
             } else if (status == DownloadManager.STATUS_SUCCESSFUL) {
-              android.widget.Toast.makeText(MainActivity.this, "APK descărcat. Deschide fișierul myweek din Descărcări pentru instalare.", android.widget.Toast.LENGTH_LONG).show();
+              android.widget.Toast.makeText(MainActivity.this, "APK descărcat. Deschide fișierul TEMPO din Descărcări pentru instalare.", android.widget.Toast.LENGTH_LONG).show();
             }
           }
         } catch (Exception ignored) { }
